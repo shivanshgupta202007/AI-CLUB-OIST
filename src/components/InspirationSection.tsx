@@ -7,14 +7,22 @@ import { DestinationVisual } from './DestinationVisual';
 interface InspirationCardProps {
   story: TravelStory;
   index: number;
+  isVisible: boolean;
   onReadStory: (story: TravelStory) => void;
 }
 
-function InspirationCard({ story, index, onReadStory }: InspirationCardProps) {
+function InspirationCard({
+  story,
+  index,
+  isVisible,
+  onReadStory,
+}: InspirationCardProps) {
   return (
     <article
-      className="animate-stagger-up h-full"
-      style={{ animationDelay: `${index * 80}ms` }}
+      className={`h-full transition-opacity duration-300 ${
+        isVisible ? 'animate-stagger-up' : 'opacity-0'
+      }`}
+      style={isVisible ? { animationDelay: `${index * 65}ms` } : undefined}
     >
       <button
         type="button"
@@ -76,8 +84,8 @@ export function InspirationSection({ onSelectStory }: InspirationSectionProps) {
       className="scroll-mt-16 bg-[#F7F5EF] py-20 md:scroll-mt-[72px] md:py-24 lg:py-28"
     >
       <div
-        className={`mx-auto max-w-[1280px] px-5 transition-all duration-500 md:px-8 lg:px-16 ${
-          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-95'
+        className={`mx-auto max-w-[1280px] px-5 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] md:px-8 lg:px-16 ${
+          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-95'
         }`}
       >
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -102,6 +110,7 @@ export function InspirationSection({ onSelectStory }: InspirationSectionProps) {
               key={story.id}
               story={story}
               index={index}
+              isVisible={isVisible}
               onReadStory={onSelectStory}
             />
           ))}

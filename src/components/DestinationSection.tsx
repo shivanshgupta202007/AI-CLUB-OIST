@@ -72,7 +72,7 @@ function DestinationFilters({
             type="button"
             aria-pressed={isActive}
             onClick={() => onSelectCategory(category)}
-            className={`min-h-[42px] shrink-0 whitespace-nowrap rounded-full px-5 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E98B55] ${
+            className={`min-h-[42px] shrink-0 whitespace-nowrap rounded-full px-5 py-2 text-sm font-medium transition-all duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E98B55] ${
               isActive
                 ? 'bg-[#173D32] text-[#FFFFFF]'
                 : 'border border-[#173D32]/15 bg-[#FFFFFF] text-[#242A26] hover:border-[#173D32]/40 hover:text-[#173D32]'
@@ -89,14 +89,24 @@ function DestinationFilters({
 interface DestinationCardProps {
   destination: Destination;
   index: number;
+  isVisible: boolean;
   onExplore: (destination: Destination) => void;
 }
 
-function DestinationCard({ destination, index, onExplore }: DestinationCardProps) {
+function DestinationCard({
+  destination,
+  index,
+  isVisible,
+  onExplore,
+}: DestinationCardProps) {
   return (
     <article
-      className="animate-stagger-up h-full"
-      style={{ animationDelay: `${Math.min(index, 5) * 65}ms` }}
+      className={`h-full transition-opacity duration-300 ${
+        isVisible ? 'animate-stagger-up' : 'opacity-0'
+      }`}
+      style={
+        isVisible ? { animationDelay: `${Math.min(index, 5) * 55}ms` } : undefined
+      }
     >
       <button
         type="button"
@@ -186,8 +196,8 @@ export function DestinationSection({
     <section
       ref={sectionRef}
       id="destinations"
-      className={`mx-auto max-w-[1280px] scroll-mt-16 px-5 py-20 transition-all duration-500 md:scroll-mt-[72px] md:px-8 md:py-24 lg:px-16 lg:py-28 ${
-        isVisible ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-95'
+      className={`mx-auto max-w-[1280px] scroll-mt-16 px-5 py-20 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] md:scroll-mt-[72px] md:px-8 md:py-24 lg:px-16 lg:py-28 ${
+        isVisible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-95'
       }`}
     >
       {/* Section Header */}
@@ -271,6 +281,7 @@ export function DestinationSection({
                 <DestinationCard
                   destination={destination}
                   index={index}
+                  isVisible={isVisible}
                   onExplore={onSelectDestination}
                 />
               </div>

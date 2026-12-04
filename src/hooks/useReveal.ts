@@ -17,14 +17,20 @@ export function useReveal<T extends HTMLElement = HTMLElement>() {
       return;
     }
 
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.96) {
+      setIsVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
           setIsVisible(true);
           observer.disconnect();
         }
       },
-      { threshold: 0.06, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px -12px 0px' }
     );
 
     observer.observe(node);

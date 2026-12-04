@@ -133,7 +133,7 @@ export function HeroSection({
             className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-xs font-medium text-[#F7F5EF]/85 transition-colors hover:text-[#FFFFFF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E98B55]"
           >
             <span>Scroll to explore</span>
-            <ArrowDown className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <ArrowDown className="animate-scroll-cue h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
           </a>
         </div>
       </div>

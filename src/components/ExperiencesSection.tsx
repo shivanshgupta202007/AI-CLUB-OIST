@@ -7,6 +7,7 @@ import { DestinationVisual } from './DestinationVisual';
 interface ExperienceCardProps {
   experience: TravelExperience;
   index: number;
+  isVisible: boolean;
   colSpanClass: string;
   isWide?: boolean;
   onSelectExperience: (experience: TravelExperience) => void;
@@ -15,14 +16,17 @@ interface ExperienceCardProps {
 function ExperienceCard({
   experience,
   index,
+  isVisible,
   colSpanClass,
   isWide = false,
   onSelectExperience,
 }: ExperienceCardProps) {
   return (
     <article
-      className={`${colSpanClass} animate-stagger-up`}
-      style={{ animationDelay: `${index * 75}ms` }}
+      className={`${colSpanClass} transition-opacity duration-300 ${
+        isVisible ? 'animate-stagger-up' : 'opacity-0'
+      }`}
+      style={isVisible ? { animationDelay: `${index * 60}ms` } : undefined}
     >
       <button
         type="button"
@@ -90,8 +94,8 @@ export function ExperiencesSection({
       className="scroll-mt-16 bg-[#173D32] py-20 text-[#F7F5EF] md:scroll-mt-[72px] md:py-24 lg:py-28"
     >
       <div
-        className={`mx-auto max-w-[1280px] px-5 transition-all duration-500 md:px-8 lg:px-16 ${
-          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-95'
+        className={`mx-auto max-w-[1280px] px-5 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] md:px-8 lg:px-16 ${
+          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-95'
         }`}
       >
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
@@ -127,6 +131,7 @@ export function ExperiencesSection({
                 key={experience.id}
                 experience={experience}
                 index={idx}
+                isVisible={isVisible}
                 colSpanClass={colSpanClass}
                 isWide={idx < 2}
                 onSelectExperience={onSelectExperience}

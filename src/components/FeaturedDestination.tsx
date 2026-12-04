@@ -18,20 +18,20 @@ export function FeaturedDestination({
       className="scroll-mt-16 border-y border-[#173D32]/10 bg-[#FFFFFF] md:scroll-mt-[72px]"
     >
       <div
-        className={`mx-auto max-w-[1280px] px-5 py-20 transition-all duration-500 md:px-8 md:py-24 lg:px-16 lg:py-28 ${
-          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-95'
+        className={`mx-auto max-w-[1280px] px-5 py-20 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] md:px-8 md:py-24 lg:px-16 lg:py-28 ${
+          isVisible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-95'
         }`}
       >
       <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-14">
         {/* Left photographic plate */}
         <div className="lg:col-span-6">
-          <div className="relative h-full min-h-[360px] overflow-hidden rounded-[24px] bg-[#102C25] lg:min-h-[540px]">
+          <div className="group relative h-full min-h-[360px] overflow-hidden rounded-[24px] bg-[#102C25] lg:min-h-[540px]">
             <img
               src={FEATURED_KYOTO.image.src}
               alt={FEATURED_KYOTO.image.alt}
               referrerPolicy="no-referrer"
               loading="lazy"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
             />
             <div
               aria-hidden="true"
@@ -62,8 +62,14 @@ export function FeaturedDestination({
           </p>
 
           <ol className="mt-8 divide-y divide-[#173D32]/12 border-y border-[#173D32]/12">
-            {FEATURED_KYOTO.highlights.map((item) => (
-              <li key={item.number} className="flex items-start gap-4 py-4">
+            {FEATURED_KYOTO.highlights.map((item, idx) => (
+              <li
+                key={item.number}
+                className={`flex items-start gap-4 py-4 ${
+                  isVisible ? 'animate-stagger-up' : 'opacity-0'
+                }`}
+                style={isVisible ? { animationDelay: `${(idx + 1) * 60}ms` } : undefined}
+              >
                 <span className="mt-0.5 font-serif text-base font-semibold tabular-nums text-[#E98B55]">
                   {item.number}.
                 </span>
@@ -83,7 +89,7 @@ export function FeaturedDestination({
             <button
               type="button"
               onClick={onExploreKyoto}
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#173D32] px-7 py-3 text-sm font-semibold text-[#FFFFFF] transition-colors duration-150 hover:bg-[#102C25] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E98B55]"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#173D32] px-7 py-3 text-sm font-semibold text-[#FFFFFF] transition-all duration-150 hover:bg-[#102C25] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E98B55]"
             >
               <span>Explore Kyoto</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />

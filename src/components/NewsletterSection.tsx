@@ -1,8 +1,10 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { CheckCircle2, Mail } from 'lucide-react';
+import { useReveal } from '../hooks/useReveal';
 import { validateNewsletterEmail } from '../utils/discovery';
 
 export function NewsletterSection() {
+  const { ref: sectionRef, isVisible } = useReveal<HTMLElement>();
   const [email, setEmail] = useState('');
   const [subscribedEmail, setSubscribedEmail] = useState<string | null>(null);
   const [status, setStatus] = useState<'idle' | 'error' | 'success'>('idle');
@@ -43,8 +45,11 @@ export function NewsletterSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="newsletter"
-      className="mx-auto max-w-[1280px] scroll-mt-16 px-5 pb-20 pt-6 md:scroll-mt-[72px] md:px-8 md:pb-24 lg:px-16 lg:pb-28"
+      className={`mx-auto max-w-[1280px] scroll-mt-16 px-5 pb-20 pt-6 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] md:scroll-mt-[72px] md:px-8 md:pb-24 lg:px-16 lg:pb-28 ${
+        isVisible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-95'
+      }`}
     >
       <div className="relative overflow-hidden rounded-[20px] border border-[#A0B69D]/20 bg-[#173D32] px-6 py-12 text-[#FFFFFF] md:px-12 md:py-16 lg:px-16">
         <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
@@ -65,7 +70,7 @@ export function NewsletterSection() {
             {status === 'success' ? (
               <div
                 aria-live="polite"
-                className="rounded-[18px] border border-[#A0B69D]/30 bg-[#102C25]/70 p-5"
+                className="animate-filter-fade rounded-[18px] border border-[#A0B69D]/30 bg-[#102C25]/70 p-5"
               >
                 <div className="flex items-start gap-3">
                   <CheckCircle2
@@ -127,7 +132,7 @@ export function NewsletterSection() {
 
                   <button
                     type="submit"
-                    className="inline-flex min-h-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#E98B55] px-7 py-3 text-sm font-semibold text-[#102C25] transition-colors duration-150 hover:bg-[#f19b68] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
+                    className="inline-flex min-h-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#E98B55] px-7 py-3 text-sm font-semibold text-[#102C25] transition-all duration-150 hover:bg-[#f19b68] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
                   >
                     Subscribe
                   </button>
