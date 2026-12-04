@@ -1,0 +1,6 @@
+{
+  "name": "WANDERLY",
+  "description": "An editorial travel discovery platform showcasing extraordinary destinations, curated experiences, and inspiring travel stories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

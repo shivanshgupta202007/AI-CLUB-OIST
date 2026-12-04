@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-forest: #173D32;
+  --color-deep-green: #102C25;
+  --color-sage: #A0B69D;
+  --color-cream: #F7F5EF;
+  --color-pure-white: #FFFFFF;
+  --color-sunset: #E98B55;
+  --color-charcoal: #242A26;
+  --color-muted: #777D75;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes navFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroImageReveal {
+  from {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.975) translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modalOut {
+  from {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.975) translate3d(0, 8px, 0);
+  }
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes backdropOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F7F5EF;
+    color: #242A26;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  .animate-nav-in {
+    animation: navFadeIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-hero-image {
+    animation: heroImageReveal 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-hero-up {
+    animation: fadeUp 560ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+  }
+
+  .animate-hero-up-delay {
+    animation: fadeUp 620ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+  }
+
+  .animate-stagger-up {
+    animation: fadeUp 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-modal-in {
+    animation: modalIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-modal-out {
+    animation: modalOut 150ms cubic-bezier(0.4, 0, 1, 1) both;
+  }
+
+  .animate-backdrop-in {
+    animation: backdropIn 180ms ease-out both;
+  }
+
+  .animate-backdrop-out {
+    animation: backdropOut 150ms ease-in both;
+  }
+
+  .animate-filter-fade {
+    animation: fadeUp 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
